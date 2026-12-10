@@ -4,33 +4,109 @@ Seven reusable UI blueprints synthesized from `vintlin.com`, `Brief`, and `vint-
 
 ---
 
-## 1. Minimal TopBar
+## 1. Minimal TopBar & Floating Canvas Dock (Vint Sub-App Shell)
 
-- **Use when**: Every tool app or focused sub-site header. Keeps navigation flat by excluding search inputs, dropdown trees, or filter bars.
-- **DOM structure**: `<header>` with `border-b` (`var(--line)`) wrapping a centered flex container (`max-w-[1160px]` for workspaces or `var(--measure-wide)` for editorial pages). Left: `15px` `weight-medium` brand link. Right: optional `13px` back link (`var(--muted)`) + `28px × 28px` theme toggle button.
-- **States**: Back link shifts from `var(--muted)` to `var(--ink)` on hover; theme button displays `Moon` (Light) or `Sun` (Dark) with explicit `aria-label`.
+Tool and experiment sub-apps omit page-level `<footer>` by default—all family exits (`vintlin.com`, GitHub, theme toggle) live in either the **Minimal TopBar** (`focus` / `workspace` apps) or the **Floating Canvas Dock** (`canvas` apps). Only the main Blog (`vintlin.com`) keeps a copyright `<footer>`.
+
+### 1a. Minimal TopBar (`focus` & `workspace` sub-apps)
+
+- **Use when**: Every `focus` (`max-w-[42rem]`) or `workspace` (`max-w-[1080px]`) sub-app header. Keeps navigation flat by excluding search inputs, dropdown trees, or filter bars.
+- **DOM structure**: `<header>` with `border-b` (`var(--line)`) wrapping a centered flex container aligned to the page tier (`max-w-[42rem]` for `focus`, `max-w-[1080px]` for `workspace`).
+  - **Left**: Family breadcrumb **`vintlin.com / AppName`** — `vintlin.com` links back to `https://vintlin.com/`, `/` divider in `var(--subtle)`, and `AppName` (`15px` `weight-medium`) links to `./` (app home).
+  - **Right**: Fixed trailing order **`[App-specific controls]` → `GitHub` icon button → `Theme toggle` icon button**. Both trailing icon buttons are `28×28px` (`h-7 w-7`) hairline buttons with `14–15px` / `strokeWidth={1.5}` icons.
+- **States**: `vintlin.com` and trailing icon buttons shift from `var(--muted)` to `var(--ink)` (with `var(--line-strong)` border) on hover; theme button displays `Moon` (Light) or `Sun` (Dark) with explicit `aria-label`.
 
 ```tsx
 <header className="border-b border-[var(--line)] bg-[var(--bg)]">
-  <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-    <a href="./" className="text-[15px] font-medium tracking-[-0.01em] text-[var(--ink)]">
-      AppName
-    </a>
-    <div className="flex items-center gap-4">
-      <a href="https://vintlin.com/" className="inline-flex items-center gap-1.5 text-[13px] text-[var(--muted)] hover:text-[var(--ink)]">
-        ← <span>vintlin.com</span>
+  {/* Match page tier: max-w-[42rem] for focus, max-w-[1080px] for workspace */}
+  <div className="mx-auto flex max-w-[1080px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+    <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[14px]">
+      <a
+        href="https://vintlin.com/"
+        className="text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
+      >
+        vintlin.com
+      </a>
+      <span aria-hidden="true" className="text-[var(--subtle)]">/</span>
+      <a
+        href="./"
+        className="text-[15px] font-medium tracking-[-0.01em] text-[var(--ink)]"
+      >
+        AppName
+      </a>
+    </nav>
+
+    <div className="flex items-center gap-2">
+      {/* Optional app-specific controls precede GitHub & theme toggle */}
+      <a
+        href="https://github.com/VintLin/repo"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="GitHub 仓库"
+        className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--line)] text-[var(--muted)] transition-colors hover:border-[var(--line-strong)] hover:text-[var(--ink)]"
+      >
+        <Github size={14} strokeWidth={1.5} />
       </a>
       <button
         type="button"
         onClick={onToggleTheme}
         aria-label={theme === "dark" ? "切换到浅色主题" : "切换到深色主题"}
-        className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--line)] text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-[var(--ink)]"
+        className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--line)] text-[var(--muted)] transition-colors hover:border-[var(--line-strong)] hover:text-[var(--ink)]"
       >
-        {theme === "dark" ? "☀" : "☾"}
+        {theme === "dark" ? <Sun size={14} strokeWidth={1.5} /> : <Moon size={14} strokeWidth={1.5} />}
       </button>
     </div>
   </div>
 </header>
+```
+
+### 1b. Floating Canvas Dock (`canvas` sub-apps)
+
+- **Use when**: Full-viewport `100vw × 100dvh` physics or interactive graphic experiments (e.g., `CrispySquishy`) where a top bar would intrude on the canvas.
+- **DOM structure**: Bottom-centered floating hairline capsule (`border border-[var(--line)] bg-[var(--panel-strong)] backdrop-blur-md`).
+  - **Far left**: `vintlin.com` back button (`https://vintlin.com/`).
+  - **Center**: App-specific canvas controls / mode toggles.
+  - **Far right**: Same fixed trailing order as TopBar — **`GitHub` icon button → `Theme toggle` icon button** (`28×28px`, `14–15px` / `strokeWidth={1.5}`).
+
+```tsx
+<nav
+  aria-label="Canvas controls"
+  className="fixed bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--panel-strong)] px-2.5 py-1.5 backdrop-blur-md"
+>
+  <a
+    href="https://vintlin.com/"
+    className="inline-flex h-7 items-center gap-1 rounded-[var(--radius-sm)] px-2 text-[12.5px] text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
+  >
+    ← <span>vintlin.com</span>
+  </a>
+
+  <span aria-hidden="true" className="h-4 w-px bg-[var(--line)]" />
+
+  {/* App-specific canvas controls */}
+  <div className="flex items-center gap-1.5">{canvasControls}</div>
+
+  <span aria-hidden="true" className="h-4 w-px bg-[var(--line)]" />
+
+  <div className="flex items-center gap-1.5">
+    <a
+      href="https://github.com/VintLin/repo"
+      target="_blank"
+      rel="noreferrer"
+      aria-label="GitHub 仓库"
+      className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--line)] text-[var(--muted)] transition-colors hover:border-[var(--line-strong)] hover:text-[var(--ink)]"
+    >
+      <Github size={14} strokeWidth={1.5} />
+    </a>
+    <button
+      type="button"
+      onClick={onToggleTheme}
+      aria-label={theme === "dark" ? "切换到浅色主题" : "切换到深色主题"}
+      className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--line)] text-[var(--muted)] transition-colors hover:border-[var(--line-strong)] hover:text-[var(--ink)]"
+    >
+      {theme === "dark" ? <Sun size={14} strokeWidth={1.5} /> : <Moon size={14} strokeWidth={1.5} />}
+    </button>
+  </div>
+</nav>
 ```
 
 ---

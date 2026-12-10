@@ -18,7 +18,7 @@ Build restrained, **light-first** web interfaces and tool UIs grounded in **edit
 Execute in order. Satisfy each step's exit check before proceeding.
 
 ### 1. Lock layout and strip copy noise
-Select single-column reading flow (`--measure: 39rem` / `46rem`) or two-column tool workspace (`1160px` max, `1.08fr` form / `0.92fr` sticky figure) using [`references/layout-and-surface.md`](references/layout-and-surface.md). Keep labels to short native phrases and fold field hints into concise `placeholder` copy.
+Select Blog reading flow (`--measure: 39rem` / `46rem`) or one of the 3 sub-app width tiers—`focus` (`42rem`), `workspace` (`1080px`, `1.08fr` / `0.92fr` sticky figure), or `canvas` (`100vw × 100dvh`)—using [`references/layout-and-surface.md`](references/layout-and-surface.md). Keep labels to short native phrases and fold field hints into concise `placeholder` copy.
 
 *Done when*: page layout mode, vertical rhythm (`40 / 24 / 16`), and concise label + `placeholder` copy are locked for every region.
 
@@ -28,7 +28,7 @@ Apply [`references/tokens.css`](references/tokens.css) (or load [`references/des
 *Done when*: `:root` (Light) and `html.dark` (Dark) tokens resolve, weights stay at `400`/`500`, and all component colors reference CSS custom properties.
 
 ### 3. Compose from the 7 hairline components
-Assemble flat layouts and forms from the 7 blueprints in [`references/components.md`](references/components.md): `Minimal TopBar`, `Single-Card Hairline Form`, `Inline Segmented / Flow Choice`, `Action Bar & Mono Status`, `Editorial Link & Marker Highlight`, `Horizontal Hairline Project Rail`, and `Front-View 1px Hairline Interactive Figure` (bind `focusedRegion` and `hoveredRegion` bidirectionally). When adding interactive overlays/controls (dialogs, menus, selects, tooltips, tabs, switches), icons, motion, or toasts, follow [`references/stack-icons-motion.md`](references/stack-icons-motion.md).
+Assemble flat layouts and forms from the 7 blueprints in [`references/components.md`](references/components.md): `Minimal TopBar` (breadcrumb `vintlin.com / AppName`, trailing `GitHub` → `Theme toggle`, or `Floating Canvas Dock` for `canvas` apps; sub-apps omit `<footer>`), `Single-Card Hairline Form`, `Inline Segmented / Flow Choice`, `Action Bar & Mono Status`, `Editorial Link & Marker Highlight`, `Horizontal Hairline Project Rail`, and `Front-View 1px Hairline Interactive Figure` (bind `focusedRegion` and `hoveredRegion` bidirectionally). When adding interactive overlays/controls (dialogs, menus, selects, tooltips, tabs, switches), icons, motion, or toasts, follow [`references/stack-icons-motion.md`](references/stack-icons-motion.md).
 
 *Done when*: every UI region matches a canonical component skeleton with flat single-card structure, symmetric siblings, and token-skinned controls.
 

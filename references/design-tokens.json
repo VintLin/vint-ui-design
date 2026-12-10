@@ -8,7 +8,26 @@
   "layout": {
     "measure": "39rem",
     "measureWide": "46rem",
-    "workspaceMax": "1160px",
+    "focusMax": "42rem",
+    "workspaceMax": "1080px",
+    "tiers": {
+      "focus": {
+        "maxWidth": "42rem",
+        "px": 672,
+        "role": "Single-column focus or grid tools aligned with Blog 39rem–46rem (e.g., LifeCount)"
+      },
+      "workspace": {
+        "maxWidth": "1080px",
+        "rem": "67.5rem",
+        "px": 1080,
+        "role": "Two-column form + live preview tools (e.g., Brief)"
+      },
+      "canvas": {
+        "width": "100vw",
+        "height": "100dvh",
+        "role": "Full-viewport physics or interactive graphic experiments (e.g., CrispySquishy)"
+      }
+    },
     "workspaceColumns": "minmax(0, 1.08fr) minmax(0, 0.92fr)",
     "gutter": {
       "mobile": "1.25rem",

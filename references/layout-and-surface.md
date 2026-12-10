@@ -2,16 +2,20 @@
 
 Structural rules for keeping `vint-ui-design` interfaces quiet, scannable, and faithful to editorial minimalism.
 
-## 1. Two Page Geometries
+## 1. Page Geometries & Vint Sub-App Width Tiers
 
-Pick one primary geometry per route:
+Pick one primary geometry per route. Main-site editorial pages use Blog reading flow (`--measure: 39rem` / `--measure-wide: 46rem`); all `vintlin.com` sub-apps follow the **3 semantic width tiers** (`focus`, `workspace`, `canvas`):
 
-| Geometry | Max Width | Columns & Alignment | Typography Scale | Use When |
+| Tier / Geometry | Max Width / Viewport | Columns & Alignment | Typography Scale | Use When |
 | :--- | :--- | :--- | :--- | :--- |
-| **Editorial Reading Flow** | `--measure: 39rem` (`--measure-wide: 46rem` for archive/grids) | Single centered column; horizontal rails bleed edge-to-edge via `--rail-inset` | `15px / 1.87` body, `17px` titles (`500`), `12.5px` mono kickers | Essays, changelogs, landing intros, project archives |
-| **Tool Workspace** | `--workspace-max: 1160px` | `grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]`, `gap-7`, right panel `lg:sticky lg:top-8` | `15px / 1.75` base, `14px` inputs/buttons, `13.5px` row labels (`500`) | Generators, configurators, form + live hairline blueprint |
+| **Editorial Reading Flow** (Blog) | `--measure: 39rem` (`--measure-wide: 46rem` for archive/grids) | Single centered column; horizontal rails bleed edge-to-edge via `--rail-inset` | `15px / 1.87` body, `17px` titles (`500`), `12.5px` mono kickers | Main-site essays, changelogs, landing intros, project archives |
+| **`focus`** (Single-Column / Grid Tool) | `--focus-max: 42rem` (`672px`, aligned with Blog `39rem–46rem`) | Single centered column with `Minimal TopBar` (`max-w-[42rem]`) | `15px / 1.75` base, `14px` controls, `12.5px` mono metadata | Focused calculators, trackers, grid utilities (e.g., `LifeCount`) |
+| **`workspace`** (Two-Column Tool) | `--workspace-max: 1080px` (`67.5rem`) | `grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]`, `gap-7`, right panel `lg:sticky lg:top-8` | `15px / 1.75` base, `14px` inputs/buttons, `13.5px` row labels (`500`) | Generators, configurators, form + live hairline preview (e.g., `Brief`) |
+| **`canvas`** (Full-Viewport Experiment) | `100vw × 100dvh` | Edge-to-edge interactive viewport; bottom `Floating Canvas Dock` (no forced TopBar) | Compact `12.5px–14px` dock labels & mono readouts | Physics sandboxes, WebGL/SVG graphic experiments (e.g., `CrispySquishy`) |
 
-Mobile collapse (`< 1024px`): collapse workspace columns to a single stack with `px-5 py-6` (`sm:px-8 sm:py-8`), and dock a slim floating primary action bar at the bottom (`pb-16 lg:pb-0`) when the main CTA sits below a long form.
+Mobile collapse (`< 1024px`): collapse `workspace` columns to a single stack with `px-5 py-6` (`sm:px-8 sm:py-8`), and dock a slim floating primary action bar at the bottom (`pb-16 lg:pb-0`) when the main CTA sits below a long form.
+
+**Sub-App Shell & Footer Rule**: Tool and experiment sub-apps omit page-level `<footer>` by default—every navigation exit (`vintlin.com`, GitHub, theme toggle) lives in the `Minimal TopBar` (`focus` / `workspace`) or `Floating Canvas Dock` (`canvas`). Only the main Blog (`vintlin.com`) retains a copyright `<footer>`.
 
 ## 2. Spacing Rhythm & Whitespace
 

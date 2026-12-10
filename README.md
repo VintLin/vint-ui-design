@@ -21,7 +21,7 @@ Build calm, **light-first** web interfaces and tool UIs using one unified design
 
 | # | Component | When to Use | Key Structure & Behavior |
 | :---: | :--- | :--- | :--- |
-| **01** | **Minimal TopBar** | Every tool app or focused sub-site header | Single-row `border-b` bar with `15px` brand link, optional back link, and `28×28` theme toggle |
+| **01** | **Minimal TopBar / Canvas Dock** | Every `focus`/`workspace` header or `canvas` dock | `vintlin.com / AppName` breadcrumb (or bottom dock back link) + trailing `28×28` GitHub & theme buttons; no sub-app footer |
 | **02** | **Single-Card Hairline Form** | Structured multi-field forms and settings panels | One outer `.ds-frame` with `1px` row dividers, `DM Mono` indices (`01`, `02`), and `placeholder` hints |
 | **03** | **Inline Segmented / Flow Choice** | Scenario archetypes, output modes, or compact filters | Flex-wrapped `.ds-choice` radio pills with `--ink` active border and `--surface-subtle` fill |
 | **04** | **Action Bar & Mono Status** | Primary copy/export actions paired with utilities | Full-width `.ds-btn-primary`, `.ds-btn-ghost` secondary controls, and quiet `DM Mono` status cue |
@@ -33,7 +33,7 @@ Build calm, **light-first** web interfaces and tool UIs using one unified design
 
 | Layer | Default Stack & Tokens | Source of Truth |
 | :--- | :--- | :--- |
-| **Palette & Layout Rhythm** | Light `#FFFFFF` (`:root`) + Dark `#050505` (`html.dark`), `39rem` reading / `1160px` workspace, `40 / 24 / 16` rhythm | [`references/tokens.css`](./references/tokens.css) · [`references/layout-and-surface.md`](./references/layout-and-surface.md) |
+| **Palette & Layout Rhythm** | Light `#FFFFFF` (`:root`) + Dark `#050505` (`html.dark`), `focus` (`42rem`) / `workspace` (`1080px`) / `canvas` (`100vw×100dvh`), `40 / 24 / 16` rhythm | [`references/tokens.css`](./references/tokens.css) · [`references/layout-and-surface.md`](./references/layout-and-surface.md) |
 | **Typography** | Self-hosted `Inter Variable` + `DM Mono` strictly at `400` / `500` weights (`DM Mono` always `400`) | [`references/design-tokens.json`](./references/design-tokens.json) · [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) |
 | **Web App / Editorial** | `Vite + React 19 + TypeScript + Tailwind CSS v4`, or `Astro` with React islands | [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) |
 | **Overlays & Controls** | `coss ui` + `@base-ui/react` (`Dialog`, `Drawer`, `Menu`, `Select`, `Tooltip`, `Popover`, `Tabs`, `Switch`) | [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) |
@@ -78,7 +78,7 @@ Use $vint-ui-design to audit this page against the 10-item QA checklist and refa
 - [`references/tokens.css`](./references/tokens.css) — Copy-paste `:root` / `html.dark` CSS variables, inline `<head>` theme-init pattern, and `.ds-*` primitives.
 - [`references/design-tokens.json`](./references/design-tokens.json) — Machine-readable token SSOT for Tailwind v4 `@theme`, JS renderers, 4-tone hairline ramp, and macaron accents.
 - [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) — Web stack defaults (`Vite`/`Astro`), `coss ui` + Base UI skinning, `Lucide` / `Morphicons` weights, `Motion` curves, and `Sonner` toast rules.
-- [`references/layout-and-surface.md`](./references/layout-and-surface.md) — Reading flow (`--measure: 39rem`) vs two-column workspace (`1160px`), `40 / 24 / 16` spacing rhythm, and copy-reduction rules.
+- [`references/layout-and-surface.md`](./references/layout-and-surface.md) — Reading flow (`--measure: 39rem`) and 3 sub-app width tiers (`focus` `42rem`, `workspace` `1080px`, `canvas` `100vw×100dvh`), `40 / 24 / 16` rhythm, and copy-reduction rules.
 - [`references/qa-checklist.md`](./references/qa-checklist.md) — 10 binary pass/fail pre-delivery acceptance gates.
 
 ## Star History

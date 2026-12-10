@@ -18,7 +18,8 @@
   /* Layout & vertical rhythm (40 / 24 / 16) */
   --measure: 39rem;
   --measure-wide: 46rem;
-  --workspace-max: 1160px;
+  --focus-max: 42rem;
+  --workspace-max: 1080px;
   --space-section: 2.5rem;
   --space-block: 1.5rem;
   --space-item: 1rem;

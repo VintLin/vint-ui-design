@@ -21,7 +21,7 @@
 
 | 编号 | 控件 | 适用场景 | 核心结构与交互 |
 | :---: | :--- | :--- | :--- |
-| **01** | **Minimal TopBar** | 工具应用或专注型子站单行顶栏 | 底部 `1px` 分割线，左侧 `15px` 品牌链接，右侧返回链接与 `28×28` 主题切换键 |
+| **01** | **Minimal TopBar / Canvas Dock** | `focus` / `workspace` 顶栏或 `canvas` 悬浮 Dock | 左侧 `vintlin.com / AppName` 面包屑（或 Dock 返回键），右侧 `28×28` GitHub → 主题切换收尾；子站去 Footer |
 | **02** | **Single-Card Hairline Form** | 多题结构化表单、生成器与设置面板 | 外层单张 `.ds-frame`，行间 `1px` 横线分隔，配 `DM Mono` 编号（`01`、`02`）与 `placeholder` 引导 |
 | **03** | **Inline Segmented / Flow Choice** | 场景模板切换、输出格式或紧凑筛选 | 换行流式 `.ds-choice` 单选胶囊，选中态切换 `--ink` 描边与 `--surface-subtle` 底色 |
 | **04** | **Action Bar & Mono Status** | 主转化 / 复制导出按钮与辅助操作组 | 通栏 `.ds-btn-primary` + `.ds-btn-ghost` 次级动作 + 右侧 `DM Mono` 静默状态提示 |
@@ -33,7 +33,7 @@
 
 | 分层 | 默认选型与令牌规则 | 单一事实源 |
 | :--- | :--- | :--- |
-| **色板与版式节奏** | 浅色 `#FFFFFF`（`:root`）+ 深色 `#050505`（`html.dark`），`39rem` 阅读流 / `1160px` 工作区，`40 / 24 / 16` 垂直节奏 | [`references/tokens.css`](./references/tokens.css) · [`references/layout-and-surface.md`](./references/layout-and-surface.md) |
+| **色板与版式节奏** | 浅色 `#FFFFFF`（`:root`）+ 深色 `#050505`（`html.dark`），`focus`（`42rem`）/ `workspace`（`1080px`）/ `canvas`（`100vw×100dvh`），`40 / 24 / 16` 垂直节奏 | [`references/tokens.css`](./references/tokens.css) · [`references/layout-and-surface.md`](./references/layout-and-surface.md) |
 | **字体与字重** | 自托管 `Inter Variable` + `DM Mono`，严格锁定 `400` / `500` 两级字重（`DM Mono` 恒为 `400`） | [`references/design-tokens.json`](./references/design-tokens.json) · [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) |
 | **Web 应用 / 内容站** | `Vite + React 19 + TypeScript + Tailwind CSS v4`，或 `Astro` + React 局部交互岛 | [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) |
 | **浮层与可访问控件** | `coss ui` + `@base-ui/react`（`Dialog`、`Drawer`、`Menu`、`Select`、`Tooltip`、`Popover`、`Tabs`、`Switch`） | [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) |
@@ -78,7 +78,7 @@ npx skills add VintLin/vint-ui-design
 - [`references/tokens.css`](./references/tokens.css) — 开箱即用的 `:root` / `html.dark` CSS 变量、防 FOUC 脚本注释与 `.ds-*` 基础原子类。
 - [`references/design-tokens.json`](./references/design-tokens.json) — 机器可读令牌 SSOT，适用于 Tailwind v4 `@theme`、JS 渲染器、四档 Hairline 与马卡龙语义色。
 - [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) — Web 标准栈（`Vite`/`Astro`）、`coss ui` + Base UI 覆写规范、`Lucide` / `Morphicons` 线宽、`Motion` 动效与 `Sonner` Toast 约定。
-- [`references/layout-and-surface.md`](./references/layout-and-surface.md) — 阅读流（`--measure: 39rem`）与双栏工作区（`1160px`）、`40 / 24 / 16` 留白节奏与文案精简法则。
+- [`references/layout-and-surface.md`](./references/layout-and-surface.md) — 阅读流（`--measure: 39rem`）与子站三档宽度（`focus` `42rem` / `workspace` `1080px` / `canvas` `100vw×100dvh`）、`40 / 24 / 16` 留白节奏与文案精简法则。
 - [`references/qa-checklist.md`](./references/qa-checklist.md) — 上线前 10 项二元可判定验收清单。
 
 ## Star History
