@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "vint-ui-design-tokens",
+  "version": "1.0.0",
+  "themeStrategy": "light-first",
+  "defaultTheme": "light",
+  "description": "Machine-readable UI design tokens synthesized from vintlin.com (design-system.css), Brief (index.css), and vint-draw (design-tokens.json).",
+  "layout": {
+    "measure": "39rem",
+    "measureWide": "46rem",
+    "workspaceMax": "1160px",
+    "workspaceColumns": "minmax(0, 1.08fr) minmax(0, 0.92fr)",
+    "gutter": {
+      "mobile": "1.25rem",
+      "desktop": "2rem"
+    },
+    "rhythm": {
+      "section": "2.5rem",
+      "block": "1.5rem",
+      "item": "1rem",
+      "px": [40, 24, 16]
+    }
+  },
+  "radii": {
+    "sm": "0.375rem",
+    "md": "0.625rem",
+    "lg": "0.875rem",
+    "xl": "1rem",
+    "pill": "9999px"
+  },
+  "typography": {
+    "policy": "2-weight cap: 400 regular and 500 medium only. DM Mono is strictly 400.",
+    "fontSans": "\"Inter Variable\", Inter, -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "fontMono": "\"DM Mono\", ui-monospace, \"SFMono-Regular\", Menlo, Monaco, Consolas, monospace",
+    "weights": {
+      "regular": 400,
+      "medium": 500
+    },
+    "scale": {
+      "display": { "size": "1.5rem", "px": 24, "weight": 500, "lineHeight": 1.25, "letterSpacing": "-0.02em" },
+      "title": { "size": "1.0625rem", "px": 17, "weight": 500, "lineHeight": 1.4, "letterSpacing": "-0.01em" },
+      "base": { "size": "0.9375rem", "px": 15, "weight": 400, "lineHeight": 1.87, "lineHeightWorkspace": 1.75 },
+      "sm": { "size": "0.875rem", "px": 14, "weight": 400, "lineHeight": 1.5 },
+      "xs": { "size": "0.78125rem", "px": 12.5, "weight": 400, "lineHeight": 1.4, "letterSpacing": "0.02em" },
+      "micro": { "size": "0.6875rem", "px": 11, "weight": 400, "lineHeight": 1.35 }
+    }
+  },
+  "motion": {
+    "fast": "160ms ease",
+    "surface": "200ms ease",
+    "lift": "220ms cubic-bezier(0.22, 1, 0.36, 1)",
+    "markerDraw": "700ms ease-out"
+  },
+  "themes": {
+    "light": {
+      "bg": "#FFFFFF",
+      "bgRgb": "255 255 255",
+      "surface": "#FFFFFF",
+      "surfaceSubtle": "#F4F4F2",
+      "surfaceMuted": "#ECECE8",
+      "panel": "rgba(255, 255, 255, 0.78)",
+      "panelStrong": "rgba(255, 255, 255, 0.94)",
+      "ink": "#09090B",
+      "body": "#5C5C66",
+      "muted": "#71717A",
+      "subtle": "#A1A1AA",
+      "line": "rgba(9, 9, 11, 0.09)",
+      "lineStrong": "rgba(9, 9, 11, 0.17)",
+      "bevelTop": "rgba(255, 255, 255, 0.65)",
+      "gridDot": "rgba(24, 24, 27, 0.075)",
+      "codeBg": "rgba(24, 24, 27, 0.045)",
+      "codeBlock": "#F4F4F2",
+      "marker": "#FFD43B",
+      "markerInk": "#09090B",
+      "hairline": {
+        "plate": "#FFFFFF",
+        "hi": "#232327",
+        "edge": "#A4A4AC",
+        "mid": "#C3C3C9",
+        "lo": "#E0E0E4",
+        "stroke": 0.9
+      },
+      "accents": {
+        "blue": { "fill": "#EFF6FF", "fillStrong": "#DBEAFE", "stroke": "#60A5FA", "solid": "#2563EB", "text": "#1D4ED8", "onSolid": "#FFFFFF" },
+        "amber": { "fill": "#FFFBEB", "fillStrong": "#FEF3C7", "stroke": "#F59E0B", "solid": "#D97706", "text": "#B45309", "onSolid": "#FFFFFF" },
+        "emerald": { "fill": "#ECFDF5", "fillStrong": "#D1FAE5", "stroke": "#34D399", "solid": "#059669", "text": "#047857", "onSolid": "#FFFFFF" },
+        "rose": { "fill": "#FFF1F2", "fillStrong": "#FFE4E6", "stroke": "#FB7185", "solid": "#E11D48", "text": "#BE123C", "onSolid": "#FFFFFF" },
+        "violet": { "fill": "#F5F3FF", "fillStrong": "#EDE9FE", "stroke": "#A78BFA", "solid": "#7C3AED", "text": "#6D28D9", "onSolid": "#FFFFFF" }
+      }
+    },
+    "dark": {
+      "bg": "#050505",
+      "bgRgb": "5 5 5",
+      "bgWorkspace": "#0A0A0C",
+      "surface": "#111113",
+      "surfaceSubtle": "#18181B",
+      "surfaceMuted": "#232329",
+      "panel": "rgba(17, 17, 19, 0.72)",
+      "panelStrong": "rgba(14, 14, 16, 0.94)",
+      "ink": "#F4F4F5",
+      "body": "#A1A1AA",
+      "muted": "#71717A",
+      "subtle": "#52525B",
+      "line": "rgba(255, 255, 255, 0.09)",
+      "lineStrong": "rgba(255, 255, 255, 0.18)",
+      "bevelTop": "rgba(255, 255, 255, 0.05)",
+      "gridDot": "rgba(255, 255, 255, 0.08)",
+      "codeBg": "rgba(255, 255, 255, 0.06)",
+      "codeBlock": "#111113",
+      "marker": "#FFD43B",
+      "markerInk": "#18181B",
+      "hairline": {
+        "plate": "#111113",
+        "hi": "#D0D6E0",
+        "edge": "#5B5D64",
+        "mid": "#3E3E44",
+        "lo": "#29292D",
+        "stroke": 0.9
+      },
+      "accents": {
+        "blue": { "fill": "rgba(96, 165, 250, 0.16)", "fillStrong": "rgba(96, 165, 250, 0.24)", "stroke": "#60A5FA", "solid": "#3B82F6", "text": "#93C5FD", "onSolid": "#FFFFFF" },
+        "amber": { "fill": "rgba(251, 146, 60, 0.16)", "fillStrong": "rgba(251, 146, 60, 0.24)", "stroke": "#FB923C", "solid": "#F97316", "text": "#FDBA74", "onSolid": "#FFFFFF" },
+        "emerald": { "fill": "rgba(52, 211, 153, 0.15)", "fillStrong": "rgba(52, 211, 153, 0.23)", "stroke": "#34D399", "solid": "#10B981", "text": "#6EE7B7", "onSolid": "#FFFFFF" },
+        "rose": { "fill": "rgba(251, 113, 133, 0.16)", "fillStrong": "rgba(251, 113, 133, 0.24)", "stroke": "#FB7185", "solid": "#F43F5E", "text": "#FDA4AF", "onSolid": "#FFFFFF" },
+        "violet": { "fill": "rgba(167, 139, 250, 0.16)", "fillStrong": "rgba(167, 139, 250, 0.24)", "stroke": "#A78BFA", "solid": "#8B5CF6", "text": "#C4B5FD", "onSolid": "#FFFFFF" }
+      }
+    }
+  }
+}
