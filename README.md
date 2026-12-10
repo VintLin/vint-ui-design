@@ -3,41 +3,53 @@
 </p>
 
 <p align="center">
-  <a href="./SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-vint--ui--design-18181B?style=flat-square" alt="Agent Skill vint-ui-design"></a>
-  <img src="https://img.shields.io/badge/components-7_Blueprints-2563EB?style=flat-square" alt="7 Blueprints">
-  <img src="https://img.shields.io/badge/theme-Light_%2F_Dark-059669?style=flat-square" alt="Light and Dark Theme">
+  <img src="./assets/readme/hero.svg" width="100%" alt="vint-ui-design: light-first editorial minimalism and 1px hairline web UIs">
+</p>
+
+<p align="center">
+  <a href="./SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-vint--ui--design-2563EB?style=flat-square" alt="Agent Skill vint-ui-design"></a>
+  <a href="./references/components.md"><img src="https://img.shields.io/badge/components-7_Blueprints-059669?style=flat-square" alt="7 Hairline Components"></a>
+  <a href="./references/tokens.css"><img src="https://img.shields.io/badge/theme-Light_%2F_Dark-18181B?style=flat-square" alt="Light and Dark Theme"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-52525B?style=flat-square" alt="MIT License"></a>
 </p>
 
-# vint-ui-design
+Build calm, **light-first** web interfaces and tool UIs using one unified design-token system and **7 reusable hairline components**—complete with automatic dark mode, accessible overlays (`coss ui` / Base UI), and a 10-point pre-delivery QA checklist.
 
-Build **light-first**, editorial-minimalism web interfaces and tool UIs using one unified design-token system and **7 canonical hairline components** synthesized from [`vintlin.com`](https://vintlin.com), `Brief`, and `vint-draw`.
+## Showcase
 
-## Core Visual Invariants
+### 7 Canonical Hairline Components
 
-| Invariant | Rule |
-| :--- | :--- |
-| **Light-first dual theme** | `:root` defaults to `#FFFFFF` Light; `html.dark` / `[data-theme="dark"]` maps `#050505` Dark with an inline `<head>` anti-FOUC script. |
-| **2-weight cap** | Strictly `400` (regular) and `500` (medium) across `Inter Variable` + CJK fallback and `DM Mono` (`400` only)—never `600+`. |
-| **Single-card divider** | Group multi-field forms inside one `.ds-frame` divided by `1px` `var(--line)` hairlines instead of nested cards. |
-| **Fill/stroke mutual exclusion** | Cards and pills carry either a borderless macaron fill or a neutral `--surface` with a `1px` hairline stroke; sibling cards share identical slot geometry. |
-| **1px hairline figures** | Interactive blueprints use transparent/plate SVG surfaces with `1px` `non-scaling-stroke` lines synced with form focus. |
+| # | Component | When to Use | Key Structure & Behavior |
+| :---: | :--- | :--- | :--- |
+| **01** | **Minimal TopBar** | Every tool app or focused sub-site header | Single-row `border-b` bar with `15px` brand link, optional back link, and `28×28` theme toggle |
+| **02** | **Single-Card Hairline Form** | Structured multi-field forms and settings panels | One outer `.ds-frame` with `1px` row dividers, `DM Mono` indices (`01`, `02`), and `placeholder` hints |
+| **03** | **Inline Segmented / Flow Choice** | Scenario archetypes, output modes, or compact filters | Flex-wrapped `.ds-choice` radio pills with `--ink` active border and `--surface-subtle` fill |
+| **04** | **Action Bar & Mono Status** | Primary copy/export actions paired with utilities | Full-width `.ds-btn-primary`, `.ds-btn-ghost` secondary controls, and quiet `DM Mono` status cue |
+| **05** | **Editorial Link & Marker Highlight** | Reading prose, citations, and key thesis phrases | `1px` underline `.ds-link` links and scroll-drawn two-pass `.ds-marker` highlight |
+| **06** | **Horizontal Hairline Project Rail** | Showcasing 3–6 sibling items in a reading stream | Snap-scrolling `5:4` `.ds-frame` cards on `--hairline-plate` with lift-on-hover |
+| **07** | **Front-View 1px Hairline Figure** | Sticky live blueprint beside a form or configurator | Transparent `1px` `non-scaling-stroke` SVG regions bidirectionally synced to form focus/hover |
 
-## 7 Canonical Hairline Components
+### Tokens & Web Stack Layers
 
-| # | Component | Purpose |
-| :---: | :--- | :--- |
-| **01** | **Minimal TopBar** | Single-row header with brand mark, optional back link, and theme toggle |
-| **02** | **Single-Card Hairline Form** | One `.ds-frame` with `1px` row dividers, `DM Mono` indices, and `placeholder` guidance |
-| **03** | **Inline Segmented / Flow Choice** | Compact wrapped `.ds-choice` radio pills inside form rows |
-| **04** | **Action Bar & Mono Status** | Full-width `.ds-btn-primary` + `.ds-btn-ghost` utilities + quiet mono status cue |
-| **05** | **Editorial Link & Marker Highlight** | `1px` underline `.ds-link` / `.ds-link-external` and scroll-drawn `.ds-marker` |
-| **06** | **Horizontal Hairline Project Rail** | Full-bleed snap-scrolling `5:4` `.ds-frame` cards with title and mono meta |
-| **07** | **Front-View 1px Hairline Figure** | Transparent SVG wireframe bidirectionally linked to form focus/hover |
+| Layer | Default Stack & Tokens | Source of Truth |
+| :--- | :--- | :--- |
+| **Palette & Layout Rhythm** | Light `#FFFFFF` (`:root`) + Dark `#050505` (`html.dark`), `39rem` reading / `1160px` workspace, `40 / 24 / 16` rhythm | [`references/tokens.css`](./references/tokens.css) · [`references/layout-and-surface.md`](./references/layout-and-surface.md) |
+| **Typography** | Self-hosted `Inter Variable` + `DM Mono` strictly at `400` / `500` weights (`DM Mono` always `400`) | [`references/design-tokens.json`](./references/design-tokens.json) · [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) |
+| **Web App / Editorial** | `Vite + React 19 + TypeScript + Tailwind CSS v4`, or `Astro` with React islands | [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) |
+| **Overlays & Controls** | `coss ui` + `@base-ui/react` (`Dialog`, `Drawer`, `Menu`, `Select`, `Tooltip`, `Popover`, `Tabs`, `Switch`) | [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) |
+| **Icons, Motion & Toasts** | `lucide-react` (`strokeWidth` `1.5`/`1.6`), `morphicons`, `motion/react` (`160–220ms`), `sonner` | [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) |
+
+## Features
+
+- **Light-First Dual Theme Without FOUC**: `:root` defaults to Light (`#FFFFFF` canvas, `#09090B` ink) while `html.dark` / `[data-theme="dark"]` maps Dark (`#050505` canvas, `#F4F4F5` ink) via an inline `<head>` script before first paint.
+- **2-Weight Typography Cap (`400` / `500`)**: Eliminates heavy `600+` bold clutter; builds clear hierarchy through ink contrast (`--ink`, `--body`, `--muted`, `--subtle`) and `12.5px`–`15px` scale.
+- **Flat Surfaces & Anti-Nesting**: Replaces nested card-inside-card boxes with single `.ds-frame` containers divided by `1px` hairlines, plus strict mutual exclusion between macaron fills and hairline strokes.
+- **Noise-Free UI Copy**: Moves verbose helper text beneath labels into concise `placeholder` examples and replaces decorative prefixes with single-language native labels.
+- **10-Point Binary QA Gate**: Verifies weights, zero nested cards, sibling symmetry, dual-theme contrast, `prefers-reduced-motion`, mobile collapse (`< 1024px`), hairline icons, and Base UI accessibility before release.
 
 ## Quick Start
 
-Install via CLI or point your coding agent directly to this repository:
+Install via CLI or point your coding agent directly to `https://github.com/VintLin/vint-ui-design`:
 
 ```bash
 npx skills add VintLin/vint-ui-design
@@ -50,18 +62,34 @@ Use $vint-ui-design to style this tool UI with a single-card hairline form on th
 ```
 
 ```text
+Use $vint-ui-design to add accessible Dialog, Select, and Sonner toast feedback matching the light-first hairline tokens.
+```
+
+```text
 Use $vint-ui-design to audit this page against the 10-item QA checklist and refactor nested cards and bold weights.
 ```
 
-## Reference Files
+## Architecture & Files
 
-- [`SKILL.md`](./SKILL.md) — Core invariants, 4-step workflow, and progressive-disclosure pointers.
-- [`references/design-tokens.json`](./references/design-tokens.json) — Machine-readable Light/Dark palettes, 4-tone hairline ramp, macaron accents, typography, radii, rhythm (`40 / 24 / 16`), motion, and icon tokens.
-- [`references/tokens.css`](./references/tokens.css) — Ready-to-use CSS variables, `html.dark` overrides, anti-FOUC snippet, and `.ds-*` primitives.
-- [`references/components.md`](./references/components.md) — Use cases, DOM structures, states, and minimal code skeletons for all 7 components.
-- [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) — Canonical web stack (Vite/Astro), `coss ui` + Base UI overlay rules, `Lucide` / `Morphicons` weights, `Motion` physics, and `Sonner` toast skinning.
-- [`references/layout-and-surface.md`](./references/layout-and-surface.md) — Reading flow vs workspace grids, whitespace rules, and copy-reduction transforms.
-- [`references/qa-checklist.md`](./references/qa-checklist.md) — 10 binary pre-delivery acceptance gates.
+`vint-ui-design` follows a 4-step progressive workflow—*(1) Lock layout & strip copy noise → (2) Inject canonical tokens → (3) Compose from the 7 hairline components & stack defaults → (4) Run the 10-point dual-theme QA audit*:
+
+- [`SKILL.md`](./SKILL.md) — Core visual invariants, 4-step execution workflow, and reference pointers.
+- [`references/components.md`](./references/components.md) — Use cases, DOM conventions, states, and minimal skeletons for all 7 hairline components.
+- [`references/tokens.css`](./references/tokens.css) — Copy-paste `:root` / `html.dark` CSS variables, inline `<head>` theme-init pattern, and `.ds-*` primitives.
+- [`references/design-tokens.json`](./references/design-tokens.json) — Machine-readable token SSOT for Tailwind v4 `@theme`, JS renderers, 4-tone hairline ramp, and macaron accents.
+- [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) — Web stack defaults (`Vite`/`Astro`), `coss ui` + Base UI skinning, `Lucide` / `Morphicons` weights, `Motion` curves, and `Sonner` toast rules.
+- [`references/layout-and-surface.md`](./references/layout-and-surface.md) — Reading flow (`--measure: 39rem`) vs two-column workspace (`1160px`), `40 / 24 / 16` spacing rhythm, and copy-reduction rules.
+- [`references/qa-checklist.md`](./references/qa-checklist.md) — 10 binary pass/fail pre-delivery acceptance gates.
+
+## Star History
+
+<a href="https://www.star-history.com/#VintLin/vint-ui-design&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=VintLin/vint-ui-design&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=VintLin/vint-ui-design&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=VintLin/vint-ui-design&type=Date" />
+ </picture>
+</a>
 
 ## License
 
