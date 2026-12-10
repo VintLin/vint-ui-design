@@ -49,7 +49,39 @@
     "fast": "160ms ease",
     "surface": "200ms ease",
     "lift": "220ms cubic-bezier(0.22, 1, 0.36, 1)",
-    "markerDraw": "700ms ease-out"
+    "markerDraw": "700ms ease-out",
+    "duration": {
+      "fast": "160ms",
+      "surface": "200ms",
+      "lift": "220ms",
+      "markerDraw": "700ms"
+    },
+    "easing": {
+      "standard": "ease",
+      "decelerate": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "marker": "ease-out"
+    },
+    "allowedProperties": ["transform", "opacity", "border-color", "color"],
+    "reducedMotion": "disable-translate"
+  },
+  "icon": {
+    "library": "lucide-react",
+    "morphLibrary": "morphicons",
+    "strokeWidth": {
+      "default": 1.5,
+      "small": 1.6
+    },
+    "sizes": {
+      "xs": 14,
+      "sm": 16,
+      "md": 18,
+      "lg": 20
+    },
+    "color": {
+      "default": "var(--muted)",
+      "hover": "var(--ink)",
+      "inherits": "currentColor"
+    }
   },
   "themes": {
     "light": {

@@ -23,24 +23,25 @@ Select single-column reading flow (`--measure: 39rem` / `46rem`) or two-column t
 *Done when*: page layout mode, vertical rhythm (`40 / 24 / 16`), and concise label + `placeholder` copy are locked for every region.
 
 ### 2. Inject canonical tokens
-Apply [`references/tokens.css`](references/tokens.css) (or load [`references/design-tokens.json`](references/design-tokens.json) into Tailwind v4 `@theme` / JS renderers), add the inline theme-init script to `<head>`, and wire `.ds-frame`, `.ds-divider`, `.ds-input`, `.ds-link`, and `.ds-section-label`.
+Apply [`references/tokens.css`](references/tokens.css) (or load [`references/design-tokens.json`](references/design-tokens.json) into Tailwind v4 `@theme` / JS renderers), add the inline theme-init script to `<head>`, and wire `.ds-frame`, `.ds-divider`, `.ds-input`, `.ds-link`, and `.ds-section-label`. For greenfield Vite/Astro setup or self-hosted `Inter Variable` / `DM Mono` fonts, follow [`references/stack-icons-motion.md`](references/stack-icons-motion.md).
 
 *Done when*: `:root` (Light) and `html.dark` (Dark) tokens resolve, weights stay at `400`/`500`, and all component colors reference CSS custom properties.
 
 ### 3. Compose from the 7 hairline components
-Assemble each UI region from the blueprints in [`references/components.md`](references/components.md): `Minimal TopBar`, `Single-Card Hairline Form`, `Inline Segmented / Flow Choice`, `Action Bar & Mono Status`, `Editorial Link & Marker Highlight`, `Horizontal Hairline Project Rail`, and `Front-View 1px Hairline Interactive Figure`. When pairing a form with a figure, bind `focusedRegion` and `hoveredRegion` bidirectionally.
+Assemble flat layouts and forms from the 7 blueprints in [`references/components.md`](references/components.md): `Minimal TopBar`, `Single-Card Hairline Form`, `Inline Segmented / Flow Choice`, `Action Bar & Mono Status`, `Editorial Link & Marker Highlight`, `Horizontal Hairline Project Rail`, and `Front-View 1px Hairline Interactive Figure` (bind `focusedRegion` and `hoveredRegion` bidirectionally). When adding interactive overlays/controls (dialogs, menus, selects, tooltips, tabs, switches), icons, motion, or toasts, follow [`references/stack-icons-motion.md`](references/stack-icons-motion.md).
 
-*Done when*: every UI region matches a canonical component skeleton with flat single-card structure and symmetric siblings.
+*Done when*: every UI region matches a canonical component skeleton with flat single-card structure, symmetric siblings, and token-skinned controls.
 
 ### 4. Run dual-theme and reduction audit
-Inspect every view against all 8 binary checks in [`references/qa-checklist.md`](references/qa-checklist.md) across Light and Dark themes, desktop and mobile widths, and `prefers-reduced-motion: reduce`. Run the project's typecheck/build command to confirm zero errors.
+Inspect every view against all 10 binary checks in [`references/qa-checklist.md`](references/qa-checklist.md) across Light and Dark themes, desktop and mobile widths, and `prefers-reduced-motion: reduce`. Run the project's typecheck/build command to confirm zero errors.
 
-*Done when*: all 8 checks in [`references/qa-checklist.md`](references/qa-checklist.md) pass and the project check/build exits `0`.
+*Done when*: all 10 checks in [`references/qa-checklist.md`](references/qa-checklist.md) pass and the project check/build exits `0`.
 
 ## Reference pointers
 
 - [`references/layout-and-surface.md`](references/layout-and-surface.md) — **Read in Step 1.** Reading vs workspace layout grids, `40 / 24 / 16` spacing rhythm, copy-reduction rules, and flat-surface invariants.
 - [`references/tokens.css`](references/tokens.css) — **Read in Step 2.** Copy-paste CSS variables (`:root` + `html.dark`), FOUC `<head>` script pattern, and `.ds-*` atomic primitives.
-- [`references/design-tokens.json`](references/design-tokens.json) — **Read in Step 2 when configuring non-CSS/Tailwind pipelines or SVG/Canvas renderers.** Machine-readable SSOT for Light/Dark palettes, 4-tone hairline ramp, macaron accents, typography, radii, and rhythm.
+- [`references/design-tokens.json`](references/design-tokens.json) — **Read in Step 2 when configuring non-CSS/Tailwind pipelines or SVG/Canvas renderers.** Machine-readable SSOT for Light/Dark palettes, 4-tone hairline ramp, macaron accents, typography, radii, rhythm, motion, and icon tokens.
 - [`references/components.md`](references/components.md) — **Read in Step 3.** Use cases, DOM conventions, states, and minimal code skeletons for the 7 canonical hairline components.
-- [`references/qa-checklist.md`](references/qa-checklist.md) — **Read in Step 4.** 8 binary pass/fail release gates covering weights, nesting, dual theme, copy density, reduced motion, and mobile ergonomics.
+- [`references/stack-icons-motion.md`](references/stack-icons-motion.md) — **Read in Step 2 for greenfield Vite/Astro stack & fonts, or Step 3 when adding accessible overlays (`coss ui` / Base UI), icons, motion, or toasts.**
+- [`references/qa-checklist.md`](references/qa-checklist.md) — **Read in Step 4.** 10 binary pass/fail release gates covering weights, nesting, dual theme, copy density, reduced motion, mobile ergonomics, icon weight, and accessible overlays.

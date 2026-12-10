@@ -50,17 +50,18 @@ npx skills add VintLin/vint-ui-design
 ```
 
 ```text
-用 $vint-ui-design 对照 8 项验收清单巡检当前页面，清理嵌套卡片、多余说明文案与超限字重。
+用 $vint-ui-design 对照 10 项验收清单巡检当前页面，清理嵌套卡片、多余说明文案与超限字重。
 ```
 
 ## 文档与参考索引
 
 - [`SKILL.md`](./SKILL.md) — 5 条视觉不变量、4 步执行工作流与按需读取指针。
-- [`references/design-tokens.json`](./references/design-tokens.json) — 机器可读 SSOT（Light/Dark 色板、4 档 Hairline、马卡龙语义色、字号、圆角与 `40/24/16` 节奏）。
+- [`references/design-tokens.json`](./references/design-tokens.json) — 机器可读 SSOT（Light/Dark 色板、4 档 Hairline、马卡龙语义色、字号、圆角、`40/24/16` 节奏、动效与图标令牌）。
 - [`references/tokens.css`](./references/tokens.css) — 开箱即用 CSS 变量、防 FOUC 脚本注释与 `.ds-*` 基础原子类。
 - [`references/components.md`](./references/components.md) — 7 个标准控件的适用场景、DOM 结构、交互状态与最小代码骨架。
+- [`references/stack-icons-motion.md`](./references/stack-icons-motion.md) — 标准 Web 技术栈（Vite/Astro）、`coss ui` + Base UI 交互浮层规范、`Lucide` / `Morphicons` 线宽、`Motion` 动效与 `Sonner` Toast 样式约定。
 - [`references/layout-and-surface.md`](./references/layout-and-surface.md) — 阅读流 vs 双栏工作区布局、留白规范与文案降噪规则。
-- [`references/qa-checklist.md`](./references/qa-checklist.md) — 上线前 8 项二元可判定验收清单。
+- [`references/qa-checklist.md`](./references/qa-checklist.md) — 上线前 10 项二元可判定验收清单。
 
 ## 开源协议
 

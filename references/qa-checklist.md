@@ -1,6 +1,6 @@
 # Pre-Delivery UI QA Checklist
 
-Every interface must pass all 8 binary checks before release.
+Every interface must pass all 10 binary checks before release.
 
 - [ ] **1. 2-weight cap (`400` / `500` only)**: Grep CSS/TSX/Astro sources for `font-weight` and Tailwind `font-semibold`/`font-bold`/`font-extrabold`; only `400` and `500` exist (`DM Mono` strictly `400`).
 - [ ] **2. Zero nested cards**: Multi-field forms and control groups use a single outer `.ds-frame` with `1px` `border-t` / `.ds-divider` separators—zero card-inside-card wrappers.
@@ -10,3 +10,5 @@ Every interface must pass all 8 binary checks before release.
 - [ ] **6. Noise-free copy**: Zero decorative English prefixes above Chinese labels and zero redundant helper paragraphs beneath inputs; field guidance lives cleanly inside `placeholder`.
 - [ ] **7. Reduced-motion degradation**: Transitions, `.ds-marker` draw animations, and `.progressive-blur-bottom` obey `@media (prefers-reduced-motion: reduce)` without breaking layout or legibility.
 - [ ] **8. Mobile ergonomics**: Workspaces collapse cleanly to one column below `1024px`, `html` prevents horizontal overflow (`overflow-x: hidden`), interactive controls stay comfortably tappable, and long forms expose a sticky mobile primary bar.
+- [ ] **9. Hairline icon consistency (no UI emojis)**: UI icons use `lucide-react` at `strokeWidth={1.5}` (`1.6` for `14–16px`) or `morphicons` for binary toggles, inheriting `currentColor` (`--muted` resting, `--ink` active), with zero Unicode emojis in UI chrome.
+- [ ] **10. Accessible interactive overlays & toasts**: Dialogs, drawers, menus, selects, tooltips, popovers, tabs, and switches use `coss ui` / `@base-ui/react` skinned to `--surface` / `1px var(--line)` (`400`/`500` weights); `sonner` toasts use `--surface`, `1px solid var(--line-strong)`, and zero heavy shadows.
