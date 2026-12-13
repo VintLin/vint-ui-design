@@ -37,7 +37,11 @@
       "section": "2.5rem",
       "block": "1.5rem",
       "item": "1rem",
-      "px": [40, 24, 16]
+      "px": [
+        40,
+        24,
+        16
+      ]
     }
   },
   "radii": {
@@ -56,12 +60,46 @@
       "medium": 500
     },
     "scale": {
-      "display": { "size": "1.5rem", "px": 24, "weight": 500, "lineHeight": 1.25, "letterSpacing": "-0.02em" },
-      "title": { "size": "1.0625rem", "px": 17, "weight": 500, "lineHeight": 1.4, "letterSpacing": "-0.01em" },
-      "base": { "size": "0.9375rem", "px": 15, "weight": 400, "lineHeight": 1.87, "lineHeightWorkspace": 1.75 },
-      "sm": { "size": "0.875rem", "px": 14, "weight": 400, "lineHeight": 1.5 },
-      "xs": { "size": "0.78125rem", "px": 12.5, "weight": 400, "lineHeight": 1.4, "letterSpacing": "0.02em" },
-      "micro": { "size": "0.6875rem", "px": 11, "weight": 400, "lineHeight": 1.35 }
+      "display": {
+        "size": "1.5rem",
+        "px": 24,
+        "weight": 500,
+        "lineHeight": 1.25,
+        "letterSpacing": "-0.02em"
+      },
+      "title": {
+        "size": "1.0625rem",
+        "px": 17,
+        "weight": 500,
+        "lineHeight": 1.4,
+        "letterSpacing": "-0.01em"
+      },
+      "base": {
+        "size": "0.9375rem",
+        "px": 15,
+        "weight": 400,
+        "lineHeight": 1.87,
+        "lineHeightWorkspace": 1.75
+      },
+      "sm": {
+        "size": "0.875rem",
+        "px": 14,
+        "weight": 400,
+        "lineHeight": 1.5
+      },
+      "xs": {
+        "size": "0.78125rem",
+        "px": 12.5,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "letterSpacing": "0.02em"
+      },
+      "micro": {
+        "size": "0.6875rem",
+        "px": 11,
+        "weight": 400,
+        "lineHeight": 1.35
+      }
     }
   },
   "motion": {
@@ -80,7 +118,12 @@
       "decelerate": "cubic-bezier(0.22, 1, 0.36, 1)",
       "marker": "ease-out"
     },
-    "allowedProperties": ["transform", "opacity", "border-color", "color"],
+    "allowedProperties": [
+      "transform",
+      "opacity",
+      "border-color",
+      "color"
+    ],
     "reducedMotion": "disable-translate"
   },
   "icon": {
@@ -132,11 +175,46 @@
         "stroke": 0.9
       },
       "accents": {
-        "blue": { "fill": "#EFF6FF", "fillStrong": "#DBEAFE", "stroke": "#60A5FA", "solid": "#2563EB", "text": "#1D4ED8", "onSolid": "#FFFFFF" },
-        "amber": { "fill": "#FFFBEB", "fillStrong": "#FEF3C7", "stroke": "#F59E0B", "solid": "#D97706", "text": "#B45309", "onSolid": "#FFFFFF" },
-        "emerald": { "fill": "#ECFDF5", "fillStrong": "#D1FAE5", "stroke": "#34D399", "solid": "#059669", "text": "#047857", "onSolid": "#FFFFFF" },
-        "rose": { "fill": "#FFF1F2", "fillStrong": "#FFE4E6", "stroke": "#FB7185", "solid": "#E11D48", "text": "#BE123C", "onSolid": "#FFFFFF" },
-        "violet": { "fill": "#F5F3FF", "fillStrong": "#EDE9FE", "stroke": "#A78BFA", "solid": "#7C3AED", "text": "#6D28D9", "onSolid": "#FFFFFF" }
+        "blue": {
+          "fill": "#EFF6FF",
+          "fillStrong": "#DBEAFE",
+          "stroke": "#60A5FA",
+          "solid": "#2563EB",
+          "text": "#1D4ED8",
+          "onSolid": "#FFFFFF"
+        },
+        "amber": {
+          "fill": "#FFFBEB",
+          "fillStrong": "#FEF3C7",
+          "stroke": "#F59E0B",
+          "solid": "#D97706",
+          "text": "#B45309",
+          "onSolid": "#FFFFFF"
+        },
+        "emerald": {
+          "fill": "#ECFDF5",
+          "fillStrong": "#D1FAE5",
+          "stroke": "#34D399",
+          "solid": "#059669",
+          "text": "#047857",
+          "onSolid": "#FFFFFF"
+        },
+        "rose": {
+          "fill": "#FFF1F2",
+          "fillStrong": "#FFE4E6",
+          "stroke": "#FB7185",
+          "solid": "#E11D48",
+          "text": "#BE123C",
+          "onSolid": "#FFFFFF"
+        },
+        "violet": {
+          "fill": "#F5F3FF",
+          "fillStrong": "#EDE9FE",
+          "stroke": "#A78BFA",
+          "solid": "#7C3AED",
+          "text": "#6D28D9",
+          "onSolid": "#FFFFFF"
+        }
       }
     },
     "dark": {
@@ -169,12 +247,48 @@
         "stroke": 0.9
       },
       "accents": {
-        "blue": { "fill": "rgba(96, 165, 250, 0.16)", "fillStrong": "rgba(96, 165, 250, 0.24)", "stroke": "#60A5FA", "solid": "#3B82F6", "text": "#93C5FD", "onSolid": "#FFFFFF" },
-        "amber": { "fill": "rgba(251, 146, 60, 0.16)", "fillStrong": "rgba(251, 146, 60, 0.24)", "stroke": "#FB923C", "solid": "#F97316", "text": "#FDBA74", "onSolid": "#FFFFFF" },
-        "emerald": { "fill": "rgba(52, 211, 153, 0.15)", "fillStrong": "rgba(52, 211, 153, 0.23)", "stroke": "#34D399", "solid": "#10B981", "text": "#6EE7B7", "onSolid": "#FFFFFF" },
-        "rose": { "fill": "rgba(251, 113, 133, 0.16)", "fillStrong": "rgba(251, 113, 133, 0.24)", "stroke": "#FB7185", "solid": "#F43F5E", "text": "#FDA4AF", "onSolid": "#FFFFFF" },
-        "violet": { "fill": "rgba(167, 139, 250, 0.16)", "fillStrong": "rgba(167, 139, 250, 0.24)", "stroke": "#A78BFA", "solid": "#8B5CF6", "text": "#C4B5FD", "onSolid": "#FFFFFF" }
+        "blue": {
+          "fill": "rgba(96, 165, 250, 0.16)",
+          "fillStrong": "rgba(96, 165, 250, 0.24)",
+          "stroke": "#60A5FA",
+          "solid": "#3B82F6",
+          "text": "#93C5FD",
+          "onSolid": "#FFFFFF"
+        },
+        "amber": {
+          "fill": "rgba(251, 146, 60, 0.16)",
+          "fillStrong": "rgba(251, 146, 60, 0.24)",
+          "stroke": "#FB923C",
+          "solid": "#F97316",
+          "text": "#FDBA74",
+          "onSolid": "#FFFFFF"
+        },
+        "emerald": {
+          "fill": "rgba(52, 211, 153, 0.15)",
+          "fillStrong": "rgba(52, 211, 153, 0.23)",
+          "stroke": "#34D399",
+          "solid": "#10B981",
+          "text": "#6EE7B7",
+          "onSolid": "#FFFFFF"
+        },
+        "rose": {
+          "fill": "rgba(251, 113, 133, 0.16)",
+          "fillStrong": "rgba(251, 113, 133, 0.24)",
+          "stroke": "#FB7185",
+          "solid": "#F43F5E",
+          "text": "#FDA4AF",
+          "onSolid": "#FFFFFF"
+        },
+        "violet": {
+          "fill": "rgba(167, 139, 250, 0.16)",
+          "fillStrong": "rgba(167, 139, 250, 0.24)",
+          "stroke": "#A78BFA",
+          "solid": "#8B5CF6",
+          "text": "#C4B5FD",
+          "onSolid": "#FFFFFF"
+        }
       }
     }
-  }
+  },
+  "_syncedFrom": "vint-design-core/tokens/core-tokens.json"
 }

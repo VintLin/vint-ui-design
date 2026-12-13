@@ -55,46 +55,46 @@
   --weight-medium: 500;
 
   /* Neutral surface & ink tokens (Light) */
-  --bg: #ffffff;
   --bg-rgb: 255 255 255;
-  --surface: #ffffff;
-  --surface-subtle: #f4f4f2;
-  --surface-muted: #ecece8;
   --panel: rgba(255, 255, 255, 0.78);
   --panel-strong: rgba(255, 255, 255, 0.94);
+  --bevel-top: rgb(255 255 255 / 0.65);
 
-  --ink: #09090b;
-  --body: #5c5c66;
-  --muted: #71717a;
-  --subtle: #a1a1aa;
-
+  /* @generated:core-tokens:light:start */
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-subtle: #F4F4F2;
+  --surface-muted: #ECECE8;
+  --ink: #09090B;
+  --body: #5C5C66;
+  --muted: #71717A;
+  --subtle: #A1A1AA;
   --line: rgba(9, 9, 11, 0.09);
   --line-strong: rgba(9, 9, 11, 0.17);
-  --bevel-top: rgb(255 255 255 / 0.65);
   --grid-dot: rgba(24, 24, 27, 0.075);
-
-  --marker: #ffd43b;
-  --marker-ink: #09090b;
+  --marker: #FFD43B;
+  --marker-ink: #09090B;
 
   /* 4-tone hairline ramp (Light) */
-  --hairline-plate: #ffffff;
+  --hairline-plate: #FFFFFF;
   --hairline-hi: #232327;
-  --hairline-edge: #a4a4ac;
-  --hairline-mid: #c3c3c9;
-  --hairline-lo: #e0e0e4;
+  --hairline-edge: #A4A4AC;
+  --hairline-mid: #C3C3C9;
+  --hairline-lo: #E0E0E4;
   --hairline-stroke: 0.9;
 
   /* Restrained macaron semantic accents (Light) */
-  --accent-blue-fill: #eff6ff;
-  --accent-blue-text: #1d4ed8;
-  --accent-amber-fill: #fffbeb;
-  --accent-amber-text: #b45309;
-  --accent-emerald-fill: #ecfdf5;
+  --accent-blue-fill: #EFF6FF;
+  --accent-blue-text: #1D4ED8;
+  --accent-amber-fill: #FFFBEB;
+  --accent-amber-text: #B45309;
+  --accent-emerald-fill: #ECFDF5;
   --accent-emerald-text: #047857;
-  --accent-rose-fill: #fff1f2;
-  --accent-rose-text: #be123c;
-  --accent-violet-fill: #f5f3ff;
-  --accent-violet-text: #6d28d9;
+  --accent-rose-fill: #FFF1F2;
+  --accent-rose-text: #BE123C;
+  --accent-violet-fill: #F5F3FF;
+  --accent-violet-text: #6D28D9;
+  /* @generated:core-tokens:light:end */
 
   /* Radii */
   --radius-sm: 0.375rem;
@@ -107,45 +107,45 @@
 
 html.dark,
 :root[data-theme="dark"] {
-  --bg: #050505;
   --bg-rgb: 5 5 5;
-  --surface: #111113;
-  --surface-subtle: #18181b;
-  --surface-muted: #232329;
   --panel: rgba(17, 17, 19, 0.72);
   --panel-strong: rgba(14, 14, 16, 0.94);
+  --bevel-top: rgb(255 255 255 / 0.05);
 
-  --ink: #f4f4f5;
-  --body: #a1a1aa;
-  --muted: #71717a;
-  --subtle: #52525b;
-
+  /* @generated:core-tokens:dark:start */
+  --bg: #050505;
+  --surface: #111113;
+  --surface-subtle: #18181B;
+  --surface-muted: #232329;
+  --ink: #F4F4F5;
+  --body: #A1A1AA;
+  --muted: #71717A;
+  --subtle: #52525B;
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
-  --bevel-top: rgb(255 255 255 / 0.05);
   --grid-dot: rgba(255, 255, 255, 0.08);
-
-  --marker: #ffd43b;
-  --marker-ink: #18181b;
+  --marker: #FFD43B;
+  --marker-ink: #18181B;
 
   /* 4-tone hairline ramp (Dark) */
   --hairline-plate: #111113;
-  --hairline-hi: #d0d6e0;
-  --hairline-edge: #5b5d64;
-  --hairline-mid: #3e3e44;
-  --hairline-lo: #29292d;
+  --hairline-hi: #D0D6E0;
+  --hairline-edge: #5B5D64;
+  --hairline-mid: #3E3E44;
+  --hairline-lo: #29292D;
 
   /* Restrained macaron semantic accents (Dark) */
   --accent-blue-fill: rgba(96, 165, 250, 0.16);
-  --accent-blue-text: #93c5fd;
+  --accent-blue-text: #93C5FD;
   --accent-amber-fill: rgba(251, 146, 60, 0.16);
-  --accent-amber-text: #fdba74;
+  --accent-amber-text: #FDBA74;
   --accent-emerald-fill: rgba(52, 211, 153, 0.15);
-  --accent-emerald-text: #6ee7b7;
+  --accent-emerald-text: #6EE7B7;
   --accent-rose-fill: rgba(251, 113, 133, 0.16);
-  --accent-rose-text: #fda4af;
+  --accent-rose-text: #FDA4AF;
   --accent-violet-fill: rgba(167, 139, 250, 0.16);
-  --accent-violet-text: #c4b5fd;
+  --accent-violet-text: #C4B5FD;
+  /* @generated:core-tokens:dark:end */
 
   color-scheme: dark;
 }
