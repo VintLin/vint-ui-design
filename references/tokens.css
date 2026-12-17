@@ -225,6 +225,21 @@ a:focus-visible {
   box-shadow: 0 1px 0 0 var(--bevel-top) inset;
 }
 
+/* Transparent isometric SVG bridge (host-owned, outside generated core tokens).
+ * Socket SVG faces/strokes to var(--iso-surface) / var(--iso-ink) / var(--iso-accent).
+ * Set --iso-surface: var(--surface) locally when the figure sits on a .ds-frame. */
+.ds-iso-figure {
+  background: transparent;
+  --iso-surface: var(--bg);
+  --iso-ink: var(--ink);
+  --iso-accent: var(--accent, var(--accent-blue-text, var(--ink)));
+}
+
+.ds-iso-figure > svg {
+  display: block;
+  background: transparent;
+}
+
 /* In-frame 1px divider replacing nested cards */
 .ds-divider {
   border: 0;

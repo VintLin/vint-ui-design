@@ -11,7 +11,7 @@ Build restrained, **light-first** web interfaces and tool UIs grounded in **edit
 2. **`2-weight cap` typography**: Use `Inter Variable` (with CJK fallback) and `DM Mono` strictly at weights `400` and `500` (`DM Mono` always `400`). Express hierarchy through ink contrast (`--ink`, `--body`, `--muted`, `--subtle`) and `12.5px`–`15px` scale.
 3. **`single-card divider` (`flat surface`)**: Group multi-field forms and control panels inside one `.ds-frame` separated by `1px solid var(--line)` horizontal dividers (`border-t`). Keep surfaces flat by placing rows directly inside the outer frame.
 4. **`fill/stroke mutual exclusion` & `sibling symmetry`**: Give each card or badge either a borderless macaron fill (`stroke: none`) or a neutral `--surface` with a `1px` hairline border. Keep sibling cards identical in height, icon column presence, and text alignment.
-5. **Front-view `1px` hairline figures**: Render tool previews and interactive diagrams as transparent-plate, front-view SVG wireframes (`vector-effect="non-scaling-stroke"`, `1px` stroke) coupled to form focus.
+5. **Front-view `1px` hairline figures**: Render tool previews and interactive diagrams as transparent-plate, front-view SVG wireframes (`vector-effect="non-scaling-stroke"`, `1px` stroke) coupled to form focus. For embedded isometric SVGs, add `.ds-iso-figure` so host `--bg` / `--ink` / `--accent` pass through as `--iso-surface` / `--iso-ink` / `--iso-accent` without an SVG background.
 
 ## Workflow
 

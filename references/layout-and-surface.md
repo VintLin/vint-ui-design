@@ -30,7 +30,7 @@ Mobile collapse (`< 1024px`): collapse `workspace` columns to a single stack wit
 - **Single-card divider**: Multi-question forms and grouped settings live inside **one** `.ds-frame` divided by `1px solid var(--line)` horizontal hairlines (`border-t`), never separate cards stacked per field or cards inside cards.
 - **Fill/stroke mutual exclusion**: Every card, badge, or pill uses **either** a borderless macaron semantic fill (`var(--accent-*-fill)`, `border: none`) **or** a neutral `--surface` with a `1px` `--line` stroke—never both saturated fill and stroke on the same surface.
 - **Sibling symmetry**: Cards sharing a grid or rail (`.project-rail-item`, 2-column tool grids) share identical aspect ratios (`5:4` for hairline previews), identical caption slot ordering, and identical padding.
-- **Transparent figure surfaces**: Interactive SVG blueprints sit on `var(--surface)` / `var(--hairline-plate)` with `1px` strokes (`var(--muted)` / `var(--line)` / `var(--ink)`), never heavy dark or gray fill slabs.
+- **Transparent figure surfaces**: Interactive SVG blueprints sit on `var(--surface)` / `var(--hairline-plate)` with crisp hairline strokes (`var(--muted)` / `var(--line)` / `var(--ink)`), never heavy dark or gray fill slabs. For embedded isometric SVGs, use `.ds-iso-figure` to pass host `--bg` / `--ink` / `--accent` through `--iso-surface` / `--iso-ink` / `--iso-accent` with no SVG background; stay single-plate Hairline by default, and if optional 3-face solid shading is used in Dark mode, set explicit `top`/`left`/`right` tones so `top` stays brightest.
 
 ## 4. Copy Reduction Rules
 
