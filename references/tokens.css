@@ -485,18 +485,49 @@ a:focus-visible {
 }
 
 @media (max-width: 640px) {
+  .ds-input {
+    font-size: 1rem; /* 16px prevents iOS Safari focus zoom */
+  }
+
   .progressive-blur-bottom {
     height: 3.25rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ds-frame,
-  .ds-link,
-  .ds-input,
-  .ds-choice,
+  .ds-frame {
+    transform: none;
+    transition: border-color 140ms ease;
+  }
+
+  .ds-link {
+    transition:
+      color 140ms ease,
+      text-decoration-color 140ms ease;
+  }
+
+  .ds-link-external::after,
+  .ds-link-external:hover::after,
+  .ds-link-external:focus-visible::after {
+    transform: none;
+    transition: background-color 140ms ease;
+  }
+
+  .ds-input {
+    transition:
+      border-color 140ms ease,
+      background-color 140ms ease;
+  }
+
+  .ds-choice {
+    transition:
+      border-color 140ms ease,
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
   .ds-marker {
-    transition: none;
+    transition: color 140ms ease;
   }
 
   .progressive-blur-bottom {

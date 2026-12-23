@@ -15,6 +15,11 @@ Pick one primary geometry per route. Main-site editorial pages use Blog reading 
 
 Mobile collapse (`< 1024px`): collapse `workspace` columns to a single stack with `px-5 py-6` (`sm:px-8 sm:py-8`), and dock a slim floating primary action bar at the bottom (`pb-16 lg:pb-0`) when the main CTA sits below a long form.
 
+Mobile input & overlay boundaries (`<= 640px`):
+- Keep `.ds-input` at `16px` (`1rem`) on narrow viewports so iOS Safari does not auto-zoom on focus.
+- Reserve bottom padding equal to any fixed bottom dock/bar (`pb-16` / `env(safe-area-inset-bottom)`) so soft keyboards and floating bars never obscure the active input or submit control.
+- Constrain modal/drawer bodies to `max-h-[85dvh]` with internal scroll and keep primary/submit buttons reachable inside the viewport without hidden overflow clipping.
+
 **Sub-App Shell & Footer Rule**: Tool and experiment sub-apps omit page-level `<footer>` by default—every navigation exit (`vintlin.com`, GitHub, theme toggle) lives in the `Minimal TopBar` (`focus` / `workspace`) or `Floating Canvas Dock` (`canvas`). Only the main Blog (`vintlin.com`) retains a copyright `<footer>`.
 
 ## 2. Spacing Rhythm & Whitespace
@@ -38,5 +43,16 @@ Strip UI prose before coding components:
 
 1. **Fold field explanations into `placeholder`**: Replace multi-line helper paragraphs under labels with one concrete example inside the input `placeholder` (e.g., `"谁来用、在哪用（如：主要自己用，在电脑浏览器或终端打开）"`).
 2. **Keep labels in one native language**: Omit decorative English kickers above Chinese headings (`01 · PROJECT TYPE` → `01 产品类型`). Reserve `DM Mono` tags for compact indices (`01`), status counters (`3/9`), and short tokens (`未填`, `仅存本地`).
-3. **One status word over explanatory badges**: Prefer quiet inline mono words (`仅存本地`, `已复制`) over bordered multi-word pills.
-4. **2-weight contrast**: Keep every heading, label, and CTA at `400` or `500`, relying on `--ink` vs `--muted` rather than heavy font weights.
+3. **Honest, single-word status cues**: Prefer quiet inline mono words (`仅存本地`, `已复制`) over bordered multi-word pills. Never claim `"已同步"` / `"Synced"` for local-only (`localStorage`) or unintegrated actions—state the real persistence scope.
+4. **CJK & numeric typography hygiene**: Keep CJK headings, labels, and body copy at `letter-spacing: 0` (reserve negative tracking strictly for Latin headings). Keep numbers paired with units unbroken (`white-space: nowrap` or non-breaking space, e.g. `16 px`, `3/9`) and apply `font-variant-numeric: tabular-nums` to aligned counters and metrics.
+5. **2-weight contrast**: Keep every heading, label, and CTA at `400` or `500`, relying on `--ink` vs `--muted` rather than heavy font weights.
+
+## 5. Data Tables, Empty & Loading States
+
+Keep utilitarian data views as quiet as editorial forms:
+
+- **Data tables**: Place tables inside one `.ds-frame` (or bare full-width on `--bg`) with `1px solid var(--line)` horizontal row borders only—zero zebra striping and zero heavy shaded header bars. Render `<th>` labels in `12px` `DM Mono` `400` (`--muted`), right-align numeric columns with `font-variant-numeric: tabular-nums`, and wrap wide tables in `overflow-x-auto` on narrow screens.
+- **Empty states**: Show one concise sentence (`14px`, `--muted`) plus at most one primary or ghost action inside the container—zero oversized decorative illustrations, tinted icon circles, or cheerleading copy.
+- **Loading & error states**:
+  - **Loading**: Use flat `--surface-subtle` placeholder bars (`rounded-[var(--radius-sm)]`, calm opacity pulse disabled under `prefers-reduced-motion: reduce`) or quiet inline mono status (`加载中…`)—avoid saturated spinning rings.
+  - **Error**: Render an inline message naming what failed and the next action (e.g. `重试`) in `--accent-rose-text`, without thick solid alert banners.
